@@ -11,8 +11,8 @@ This is a wrapper around the `closefrom()` C function. From the man page:
 The closefrom() system call deletes all open file descriptors greater than or equal to `lowfd` from the per-process object reference table. Any errors encountered while closing file descriptors are ignored.
 
 ```
-  # Close all file descriptors from 3 up.
-  IO.closefrom(3)
+# Close all file descriptors from 3 up.
+IO.closefrom(3)
 ```
 
 ### IO.fdwalk(lowfd)
@@ -21,9 +21,9 @@ This is a wrapper around the `fdwalk()` C function. It walks over all open file 
 
 ```
 # Inspect all the open handles
-  IO.fdwalk(0){ |handle|
-    puts "=" * 40 
-    p handle
-    p handle.fileno
-  }
+IO.fdwalk(0){ |handle|
+  puts "=" * 40 
+  p handle
+  p handle.fileno
+}
 ```
