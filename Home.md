@@ -2,7 +2,7 @@
 
 The io-extra gem adds both singleton and instance methods to Ruby's `IO` class.
 
-This library is a C extension. It is supported on Unix platforms only. Support for OSX is limited. This library will not work on MS Windows.
+This library is a C extension. It is supported on Unix platforms only. Support for OSX is limited. This library will not work on MS Windows, though the win32-nio gem does have a method similar to `writev`.
 
 ### IO.closefrom
 
