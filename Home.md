@@ -70,3 +70,9 @@ IO.fdwalk(0){ |handle|
   p handle.fileno
 }
 ```
+
+### IO.writev(fh, [...])
+
+A wrapper for the `writev()` C function. It writes an array of values to `fh` using a "gather write" approach. This is useful when you have a large array of values that you wish to write to a filehandle, without having to create intermediate values first, e.g. `Array#join`.
+
+The size of the array should not exceed `IO::IOV_MAX`.
