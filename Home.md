@@ -22,6 +22,8 @@ This advisory is ignored while the file associated with fildes is mapped (see mm
 
 Used as an argument to the `IO#directio=` instance method.
 
+From the man page:
+
 Applications get the default system behavior when accessing file data.
 
 When an application reads data from a file, the data is first cached in system memory and then copied into the application's buffer (see read(2)). If the system detects that the application is reading sequentially from a file, the system will asynchronously "read ahead" from the file into system memory so the data is immediately available for the next read(2) operation.
