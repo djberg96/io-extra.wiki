@@ -28,6 +28,10 @@ When an application reads data from a file, the data is first cached in system m
 
 When an application writes data into a file, the data is first cached in system memory and is written to the device at a later time (see write(2)). When possible, the system increases the performance of write(2) operations by cacheing the data in memory pages. The data is copied into system memory and the write(2) operation returns immediately to the application. The data is later written asynchronously to the device. When possible, the cached data is "clustered" into large chunks and written to the device in a single write operation.
 
+### IO::IOV_MAX
+
+The maximum number of values that an array argument to `IO#writev` may contain. On Linux this is probably 1024, but your mileage may vary.
+
 ## Instance Methods
 
 ### IO#directio=(const)
