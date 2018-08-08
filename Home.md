@@ -30,11 +30,20 @@ When an application writes data into a file, the data is first cached in system 
 
 ## Instance Methods
 
-### IO.directio=(const)
+### IO#directio=(const)
 
 A wrapper around the `directio()` C function. Possible argument values are `IO::DIRECTIO_ON` and `IO::DIRECTIO_OFF`.
 
 You can read about the semantics of setting each in the 'Constants' section above.
+
+### IO#ttyname
+
+Returns the ttyname for the given file handle, or nil if there isn't one associated with it.
+
+```
+$stdout.ttyname # => "/dev/pts/3"
+File.open('test.txt', 'w').ttyname # => nil
+```
 
 ## Singleton Methods
 
