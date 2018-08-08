@@ -81,6 +81,16 @@ IO.fdwalk(0){ |handle|
 
 This is similar to the `IO.read` method, except that it reads from a given position in the file without changing the file pointer. And unlike IO.read the arguments are all mandatory.
 
+### IO.pread_ptr(fileno, length, offset)
+
+Identical to `IO.pread` except that it returns an address of the string, instead of the string itself.
+
+IO.pread_ptr(fd, length, offset)
+
+This is identical to IO.pread, except that it returns the pointer address of the string, instead of the actual buffer.
+
+This was added because, in some cases, the IO.pread buffer might return an empty string. In such situations we are unable to get the actual pointer address with pure Ruby.
+
 ### IO.writev(fileno, [...])
 
 A wrapper for the `writev()` C function. It writes an array of strings to `fileno` using a "gather write" approach. This is useful when you have a large array of values that you wish to write to a filehandle, without having to create intermediate values first, e.g. `Array#join`.
