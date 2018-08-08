@@ -2,7 +2,7 @@
 
 The io-extra gem adds both singleton and instance methods to Ruby's `IO` class, as well as new constants.
 
-This library is a C extension. It is supported on Unix platforms only. Support for OSX is limited. This library will not work on MS Windows. Please see the win32-nio gem for a library instead.
+This library is a C extension. It is supported on Unix platforms only. Support for OSX is limited. This library will not work on MS Windows. Take a look at the win32-nio gem if you are interested in somewhat similar functionality on MS Windows.
 
 ## Constants
 
