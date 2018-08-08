@@ -1,8 +1,34 @@
 # IO-EXTRA
 
-The io-extra gem adds both singleton and instance methods to Ruby's `IO` class.
+The io-extra gem adds both singleton and instance methods to Ruby's `IO` class, as well as new constants.
 
 This library is a C extension. It is supported on Unix platforms only. Support for OSX is limited. This library will not work on MS Windows. Please see the win32-nio gem for a library instead.
+
+## Constants
+
+### IO::DIRECTIO_ON
+
+Used as an argument to the `IO#directio=` instance method.
+
+From the man page:
+
+If set, the system behaves as though the application is not going to reuse the file data in the near future. In other words, the file data is not cached in the system's memory pages.
+
+When possible, data is read or written directly between the application's memory and the device when the data is accessed with read(2) and write(2) operations. When such transfers are not possible, the system switches back to the default behavior, but just for that operation. In general, the transfer is possible when the application's buffer is aligned on a two-byte (short) boundary, the offset into the file is on a device sector boundary, and the size of the operation is a multiple of device sectors.
+
+This advisory is ignored while the file associated with fildes is mapped (see mmap(2)).
+
+### IO::DIRECTIO_OFF
+
+Used as an argument to the `IO#directio=` instance method.
+
+Applications get the default system behavior when accessing file data.
+
+When an application reads data from a file, the data is first cached in system memory and then copied into the application's buffer (see read(2)). If the system detects that the application is reading sequentially from a file, the system will asynchronously "read ahead" from the file into system memory so the data is immediately available for the next read(2) operation.
+
+When an application writes data into a file, the data is first cached in system memory and is written to the device at a later time (see write(2)). When possible, the system increases the performance of write(2) operations by cacheing the data in memory pages. The data is copied into system memory and the write(2) operation returns immediately to the application. The data is later written asynchronously to the device. When possible, the cached data is "clustered" into large chunks and written to the device in a single write operation.
+
+## Singleton Methods
 
 ### IO.closefrom(lowfd)
 
