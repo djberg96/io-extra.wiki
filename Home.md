@@ -75,8 +75,15 @@ IO.fdwalk(0){ |handle|
 }
 ```
 
-### IO.writev(fh, [...])
+### IO.writev(fileno, [...])
 
-A wrapper for the `writev()` C function. It writes an array of values to `fh` using a "gather write" approach. This is useful when you have a large array of values that you wish to write to a filehandle, without having to create intermediate values first, e.g. `Array#join`.
+A wrapper for the `writev()` C function. It writes an array of strings to `fileno` using a "gather write" approach. This is useful when you have a large array of values that you wish to write to a filehandle, without having to create intermediate values first, e.g. `Array#join`.
 
 The size of the array should not exceed `IO::IOV_MAX`.
+
+```
+a = (0..1023).to_a.map(&:to_s)
+fh = File.open('temp.txt', 'w')
+IO.writev(fh.fileno, a)
+fh.close
+```
