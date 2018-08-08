@@ -28,6 +28,14 @@ When an application reads data from a file, the data is first cached in system m
 
 When an application writes data into a file, the data is first cached in system memory and is written to the device at a later time (see write(2)). When possible, the system increases the performance of write(2) operations by cacheing the data in memory pages. The data is copied into system memory and the write(2) operation returns immediately to the application. The data is later written asynchronously to the device. When possible, the cached data is "clustered" into large chunks and written to the device in a single write operation.
 
+## Instance Methods
+
+### IO.directio=(const)
+
+A wrapper around the `directio()` C function. Possible argument values are `IO::DIRECTIO_ON` and `IO::DIRECTIO_OFF`.
+
+You can read about the semantics of setting each in the 'Constants' section above.
+
 ## Singleton Methods
 
 ### IO.closefrom(lowfd)
