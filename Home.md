@@ -99,3 +99,7 @@ fh = File.open('temp.txt', 'w')
 IO.writev(fh.fileno, a)
 fh.close
 ```
+
+## Thoughts on directio
+
+Linus Torvalds himself has said that using directio should be avoided. Instead, you should use `posix_fadvise`. This has been baked into Ruby itself since Ruby 2.2 via the `IO#advise` method.
