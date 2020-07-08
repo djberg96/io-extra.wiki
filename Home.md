@@ -2,7 +2,7 @@
 
 The io-extra gem adds both singleton and instance methods to Ruby's `IO` class, as well as new constants.
 
-This library is a C extension. It is supported on Unix platforms only. Support for OSX is somewhat limited. This library will not work on MS Windows. Take a look at the win32-nio gem if you are interested in scatter reads and gather writes on MS Windows.
+This library is a mix of pure Ruby code and C extension. It is supported on Unix platforms only. Support for OSX is somewhat limited. This library will not work on MS Windows. Take a look at the win32-nio gem if you are interested in scatter reads and gather writes on MS Windows.
 
 ## Constants
 
@@ -81,11 +81,15 @@ IO.fdwalk(0){ |handle|
 
 This is similar to the `IO.read` method, except that it reads from a given position in the file without changing the file pointer. And unlike IO.read the arguments are all mandatory.
 
+Update: As of version 1.4.0, this singleton method is a thin wrapper around the instance method already provided by core Ruby.
+
 ### IO.pread_ptr(fileno, length, offset)
 
 This is identical to IO.pread, except that it returns the pointer address of the string, instead of the actual buffer.
 
 This was added because, in some cases, the IO.pread buffer might return an empty string. In such situations we are unable to get the actual pointer address with pure Ruby.
+
+Update: As of version 1.4.0 this method no longer exists.
 
 ### IO.writev(fileno, [...])
 
