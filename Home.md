@@ -46,7 +46,7 @@ You can read about the semantics of setting each in the 'Constants' section abov
 
 Returns the ttyname for the given file handle, or nil if there isn't one associated with it.
 
-```
+```ruby
 $stdout.ttyname # => "/dev/pts/3"
 File.open('test.txt', 'w').ttyname # => nil
 ```
@@ -59,7 +59,7 @@ This is a wrapper around the `closefrom()` C function. From the man page:
 
 The closefrom() system call deletes all open file descriptors greater than or equal to `lowfd` from the per-process object reference table. Any errors encountered while closing file descriptors are ignored.
 
-```
+```ruby
 # Close all file descriptors from 3 up.
 IO.closefrom(3)
 ```
@@ -68,7 +68,7 @@ IO.closefrom(3)
 
 This is a wrapper around the `fdwalk()` C function. It walks over all open file descriptors for the current process, starting at the `lowfd` value you pass as an argument.
 
-```
+```ruby
 # Inspect all the open handles
 IO.fdwalk(0){ |handle|
   puts "=" * 40 
@@ -101,7 +101,7 @@ A wrapper for the `writev()` C function. It writes an array of strings to `filen
 
 The size of the array should not exceed `IO::IOV_MAX`.
 
-```
+```ruby
 a = (0..1023).to_a.map(&:to_s)
 fh = File.open('temp.txt', 'w')
 IO.writev(fh.fileno, a)
