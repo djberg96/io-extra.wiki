@@ -32,7 +32,7 @@ When an application writes data into a file, the data is first cached in system 
 
 ### IO::IOV_MAX
 
-The maximum number of values that an array argument to `IO#writev` may contain. On Linux this is probably 1024, but your mileage may vary.
+The maximum number of entries that the array argument to `IO.readv` or `IO.writev` may contain. On Linux this is probably 1024, but your mileage may vary.
 
 ## Instance Methods
 
@@ -94,6 +94,32 @@ Update: As of version 1.4.0 this method no longer exists.
 ### IO.pwrite(fh, string, offset)
 
 This is a thin singleton wrapper around the equivalent instance method that already ships with core Ruby.
+
+### IO.readv(io, lengths, offset = nil)
+
+Added in version 1.6.0. A wrapper around the `readv()` C function that performs a "scatter read": it reads from an IO object or integer file descriptor into an array of binary strings, one for each requested byte length.
+
+The lengths must be nonnegative integers, and the array must contain no more than `IO::IOV_MAX` entries. Without an offset, the read advances the underlying file position. With a nonnegative byte offset, it uses `preadv()` and leaves the file position unchanged.
+
+A short read can leave one string shorter than requested and subsequent strings empty. At EOF, all strings are empty. The method performs one read operation rather than looping to fill every string, so a short read does not necessarily mean EOF.
+
+```ruby
+require 'io-extra'
+
+File.binwrite('example.txt', 'Hello world')
+File.open('example.txt', 'rb') do |file|
+  IO.readv(file, [5, 1, 5]) # => ["Hello", " ", "world"]
+  IO.readv(file, [2, 3])    # => ["", ""] (EOF)
+
+  # Where preadv is available, read at an offset without moving the position.
+  IO.readv(file.fileno, [5], 6) # => ["world"]
+  file.pos                    # => 11
+end
+```
+
+This method is available only where the platform supports `readv()`. Supplying an offset raises `NotImplementedError` if `preadv()` is unavailable.
+
+These reads bypass Ruby's IO buffering. Flush pending writes before calling `IO.readv`, and avoid mixing it with buffered reads on the same file descriptor.
 
 ### IO.writev(fh, [...])
 
