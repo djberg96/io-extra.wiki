@@ -83,14 +83,6 @@ This is similar to the `IO.read` method, except that it reads from a given posit
 
 Update: As of version 1.4.0, this singleton method is a thin wrapper around the instance method already provided by core Ruby.
 
-### IO.pread_ptr(fileno, length, offset)
-
-This is identical to IO.pread, except that it returns the pointer address of the string, instead of the actual buffer.
-
-This was added because, in some cases, the IO.pread buffer might return an empty string. In such situations we are unable to get the actual pointer address with pure Ruby.
-
-Update: As of version 1.4.0 this method no longer exists.
-
 ### IO.pwrite(fh, string, offset)
 
 This is a thin singleton wrapper around the equivalent instance method that already ships with core Ruby.
